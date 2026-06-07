@@ -123,6 +123,8 @@
     }
   body {
     @apply bg-background text-foreground;
+    min-width: 320px;
+    letter-spacing: 0;
     }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -130,4 +132,28 @@
   html {
     @apply font-sans;
     }
+}
+
+@layer utilities {
+  .ops-backdrop {
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(120deg, rgba(190, 255, 115, 0.08), transparent 38%),
+      linear-gradient(300deg, rgba(255, 190, 92, 0.06), transparent 42%),
+      #050606;
+    background-size:
+      42px 42px,
+      42px 42px,
+      auto,
+      auto,
+      auto;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
